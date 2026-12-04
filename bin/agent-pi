@@ -24,6 +24,13 @@ if [ -f "$REPO_DIR/node_modules/ecc-universal/.pi/extensions/index.ts" ]; then
   ECC_EXT_ARGS+=(-e "$REPO_DIR/node_modules/ecc-universal/.pi/extensions/index.ts")
 fi
 
+SUBAGENT_DIR="$REPO_DIR/node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent"
+SUBAGENT_ARGS=()
+if [ -f "$SUBAGENT_DIR/index.ts" ]; then
+  SUBAGENT_ARGS+=(-e "$SUBAGENT_DIR/index.ts")
+  [ -d "$SUBAGENT_DIR/prompts" ] && SUBAGENT_ARGS+=(--prompt-template "$SUBAGENT_DIR/prompts")
+fi
+
 ECC_SKILL_ARGS=()
 for skill in tdd-workflow verification-loop security-review coding-standards search-first documentation-lookup browser-qa; do
   if [ -d "$REPO_DIR/node_modules/ecc-universal/skills/$skill" ]; then
@@ -37,5 +44,6 @@ exec "$REPO_DIR/node_modules/.bin/pi" \
   --session-dir "$PI_CODING_AGENT_SESSION_DIR" \
   --append-system-prompt "$REPO_DIR/config/pi/AGENTS.md" \
   "${ECC_EXT_ARGS[@]}" \
+  "${SUBAGENT_ARGS[@]}" \
   "${ECC_SKILL_ARGS[@]}" \
   "$@"

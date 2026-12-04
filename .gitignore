@@ -11,7 +11,10 @@ config/pi/*
 !config/pi/mcp.json
 !config/pi/models.json
 !config/pi/settings.json
+!config/pi/agents/
+config/pi/agents/*
+!config/pi/agents/*.md
 
-# OpenCode runtime & ECC install output (reproduced via `just setup`) — only track opencode.json
+# OpenCode runtime & ECC install output (reproduced via `just setup`) — only track opencode.base.json
 config/opencode/*
-!config/opencode/opencode.json
+!config/opencode/opencode.base.json

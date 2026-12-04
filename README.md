@@ -11,7 +11,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
   - `qwen3.8:27b` — default deep-reasoning coder (~17.7 GB, 22 GB VRAM @ 128K, ~126 tok/s)
   - `qwen3.6:35b` — fast MoE coding secondary (~22.6 GB, 28 GB VRAM @ 128K, ~228 tok/s)
 - **Agent Harnesses:**
-  - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure
+  - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure and built-in subagents (`scout`, `planner`, `worker`, `reviewer` + `/implement`, `/scout-and-plan`, `/implement-and-review`)
   - [OpenCode](https://opencode.ai/) — alternative TUI wired to the same local models, ECC core, and MCP servers
 - **Agent Operating Layer:** [affaan-m/ecc](https://github.com/affaan-m/ecc) (`ecc-universal`, core profile + curated TDD/review/security skills)
 - **MCP Servers:**
