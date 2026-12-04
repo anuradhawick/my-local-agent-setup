@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.8:27b",
+  "small_model": "ollama/qwen3.6:35b",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (Local Dual 3090)",
+      "options": {
+        "baseURL": "http://127.0.0.1:11434/v1"
+      },
+      "models": {
+        "qwen3.8:27b": {
+          "name": "Qwen 3.8 27B (Dense Coder)",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        },
+        "qwen3.6:35b": {
+          "name": "Qwen 3.6 35B-A3B (Fast MoE)",
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "codegraph": {
+      "type": "local",
+      "command": ["codegraph", "serve", "--mcp"],
+      "enabled": true
+    },
+    "context7": {
+      "type": "local",
+      "command": ["context7-mcp"],
+      "enabled": true
+    },
+    "deepwiki": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "enabled": true
+    },
+    "fetch": {
+      "type": "local",
+      "command": ["mcp-fetch-server"],
+      "enabled": true
+    },
+    "web-search": {
+      "type": "local",
+      "command": ["duckduckgo-mcp-server"],
+      "enabled": true
+    },
+    "browser": {
+      "type": "local",
+      "command": ["playwright-mcp", "--browser", "chrome", "--headless"],
+      "enabled": true
+    }
+  }
+}

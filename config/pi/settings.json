@@ -1,0 +1,26 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "ollama",
+  "defaultModel": "qwen3.8:27b",
+  "defaultThinkingLevel": "off",
+  "enabledModels": [
+    "ollama/qwen3.8:27b",
+    "ollama/qwen3.6:35b"
+  ],
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 16384,
+    "keepRecentTokens": 24576
+  },
+  "defaultTools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "find",
+    "ls",
+    "+tool_search"
+  ],
+  "lastChangelogVersion": "1.8.0"
+}

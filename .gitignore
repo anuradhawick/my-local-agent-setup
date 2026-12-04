@@ -1,0 +1,17 @@
+node_modules/
+data/
+.env
+.codegraph/
+*.log
+*.pid
+
+# Pi runtime & auto-downloaded state — only track declarative config files
+config/pi/*
+!config/pi/AGENTS.md
+!config/pi/mcp.json
+!config/pi/models.json
+!config/pi/settings.json
+
+# OpenCode runtime & ECC install output (reproduced via `just setup`) — only track opencode.json
+config/opencode/*
+!config/opencode/opencode.json

@@ -1,0 +1,18 @@
+{
+  "name": "local-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible local agentic AI development stack (Dual RTX 3090 + Ollama + Pi + OpenCode + ECC + CodeGraph + MCP)",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {
+    "@colbymchenry/codegraph": "^1.6.7",
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@playwright/mcp": "^0.0.86",
+    "@upstash/context7-mcp": "^4.9.4",
+    "duckduckgo-mcp-server": "^0.1.2",
+    "ecc-universal": "^2.2.3",
+    "mcp-fetch-server": "^2.0.1"
+  }
+}

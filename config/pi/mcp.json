@@ -1,0 +1,40 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "codegraph": {
+      "command": "codegraph",
+      "args": ["serve", "--mcp"],
+      "exposure": "direct",
+      "description": "Local AST and call-graph code intelligence (symbol search, callers, callees, impact analysis) to minimize file reads."
+    },
+    "context7": {
+      "command": "context7-mcp",
+      "args": [],
+      "exposure": "deferred",
+      "description": "Up-to-date, version-specific documentation and code examples for libraries and frameworks."
+    },
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp",
+      "exposure": "deferred",
+      "description": "Live architecture summaries and documentation search for public GitHub repositories."
+    },
+    "fetch": {
+      "command": "mcp-fetch-server",
+      "args": [],
+      "exposure": "deferred",
+      "description": "Fetch live documentation pages, release notes, and web specs as markdown."
+    },
+    "web-search": {
+      "command": "duckduckgo-mcp-server",
+      "args": [],
+      "exposure": "deferred",
+      "description": "General DuckDuckGo web search for finding documentation, issues, and current information without needing a URL upfront."
+    },
+    "browser": {
+      "command": "playwright-mcp",
+      "args": ["--browser", "chrome", "--headless"],
+      "exposure": "deferred",
+      "description": "Interactive headless Chrome browser via Playwright for JS-rendered pages, clicking, forms, screenshots, and local web app QA."
+    }
+  }
+}

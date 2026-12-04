@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC1091
+[ -f "$REPO_DIR/.env" ] && set -a && source "$REPO_DIR/.env" && set +a
+
+export PATH="$REPO_DIR/node_modules/.bin:$PATH"
+export PI_CODING_AGENT_DIR="$REPO_DIR/config/pi"
+export PI_CODING_AGENT_SESSION_DIR="$REPO_DIR/data/pi-sessions"
+mkdir -p "$PI_CODING_AGENT_SESSION_DIR"
+
+# Auto-start repo Ollama if not running
+"$REPO_DIR/scripts/ollama.sh" start >/dev/null
+
+TARGET_DIR="."
+if [ $# -gt 0 ] && [ -d "$1" ]; then
+  TARGET_DIR="$1"
+  shift
+fi
+
+ECC_SKILL_ARGS=()
+for skill in tdd-workflow verification-loop security-review coding-standards search-first documentation-lookup browser-qa; do
+  if [ -d "$REPO_DIR/node_modules/ecc-universal/skills/$skill" ]; then
+    ECC_SKILL_ARGS+=(--skill "$REPO_DIR/node_modules/ecc-universal/skills/$skill")
+  fi
+done
+
+cd "$TARGET_DIR"
+exec "$REPO_DIR/node_modules/.bin/pi" \
+  --agent-dir "$PI_CODING_AGENT_DIR" \
+  --session-dir "$PI_CODING_AGENT_SESSION_DIR" \
+  --append-system-prompt "$REPO_DIR/config/pi/AGENTS.md" \
+  "${ECC_SKILL_ARGS[@]}" \
+  "$@"
