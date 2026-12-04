@@ -1,7 +1,9 @@
-# local-agent
+# My Local Agent Setup
 
 Self-contained local agentic AI development setup tuned for **2× RTX 3090 (NVLink, 48 GB VRAM)**.
-Everything (configs, launchers, MCP servers, sessions, and models) lives inside this repo.
+Everything (configs, launchers, MCP servers, sessions, and models) lives inside this repo. 
+
+This is fully vibe coded and bears no responsibility on any adverse outcome!
 
 ## Stack
 
@@ -44,10 +46,13 @@ Run `just` with no arguments to list all recipes.
 
 | Command | Action |
 | :--- | :--- |
-| `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs` to tail logs) |
-| `just pi [dir] [args...]` | Launch Pi (auto-starts Ollama; switch models with `/model` or `Ctrl+P`, inspect MCPs with `/mcp`) |
+| `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs` to tail logs, `just upgrade-ollama` to update binary) |
+| `just pi [dir] [args...]` | Launch Pi with ECC extension (`/ecc-doctor`, hooks, rules, skills) and auto-started Ollama (`Ctrl+P` switches models) |
 | `just opencode [dir] [args...]` | Launch OpenCode (auto-starts Ollama) with the same local models, ECC, and MCPs |
 | `just index [dir]` | Build/update `.codegraph/` AST index in target repo (`--local-only`, keeps target repo git-clean) |
+| `just monitor [port]` | Launch ECC Control Pane web UI (`http://127.0.0.1:8765`) live-synced with `just pi` sessions |
+| `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |
+| `just gpu` | Launch live dual-GPU monitor (`nvtop`) |
 | `just verify` | Run GPU/NVLink, Ollama, tool-calling, MCP, and CodeGraph checks |
 | `just gpu-tuning` | *(Optional, sudo)* Enable persistence mode + 300W cap on both 3090s |
 | `just gpu-unlock` | *(Optional, sudo + reboot)* Clone & prepare [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock) |

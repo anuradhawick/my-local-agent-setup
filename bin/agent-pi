@@ -19,6 +19,11 @@ if [ $# -gt 0 ] && [ -d "$1" ]; then
   shift
 fi
 
+ECC_EXT_ARGS=()
+if [ -f "$REPO_DIR/node_modules/ecc-universal/.pi/extensions/index.ts" ]; then
+  ECC_EXT_ARGS+=(-e "$REPO_DIR/node_modules/ecc-universal/.pi/extensions/index.ts")
+fi
+
 ECC_SKILL_ARGS=()
 for skill in tdd-workflow verification-loop security-review coding-standards search-first documentation-lookup browser-qa; do
   if [ -d "$REPO_DIR/node_modules/ecc-universal/skills/$skill" ]; then
@@ -31,5 +36,6 @@ exec "$REPO_DIR/node_modules/.bin/pi" \
   --agent-dir "$PI_CODING_AGENT_DIR" \
   --session-dir "$PI_CODING_AGENT_SESSION_DIR" \
   --append-system-prompt "$REPO_DIR/config/pi/AGENTS.md" \
+  "${ECC_EXT_ARGS[@]}" \
   "${ECC_SKILL_ARGS[@]}" \
   "$@"

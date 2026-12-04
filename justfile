@@ -50,6 +50,31 @@ pi dir="." *args:
 opencode dir="." *args:
     ./bin/agent-opencode "{{dir}}" {{args}}
 
+# Launch live ECC Control Pane web UI synced with Pi sessions (http://127.0.0.1:8765)
+monitor port="8765":
+    ./scripts/monitor.py --port "{{port}}"
+
+# List saved Pi sessions (newest first)
+sessions:
+    @ls -lt data/pi-sessions/*.jsonl 2>/dev/null || echo "No Pi sessions saved yet."
+
+# Export latest (or specified) Pi session to an interactive HTML report
+export-session file="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src="{{file}}"
+    if [ -z "$src" ]; then
+      src="$(ls -t data/pi-sessions/*.jsonl 2>/dev/null | head -n 1 || true)"
+    fi
+    [ -n "$src" ] || { echo "No Pi sessions found in data/pi-sessions/" >&2; exit 1; }
+    out="data/session-report.html"
+    ./node_modules/.bin/pi --agent-dir config/pi --export "$src" "$out"
+    echo "Exported $src -> $out"
+
+# Launch live dual-GPU monitor (nvtop)
+gpu:
+    nvtop
+
 # Run end-to-end GPU, Ollama, tool-calling, MCP, and CodeGraph checks
 verify:
     ./scripts/verify.sh
