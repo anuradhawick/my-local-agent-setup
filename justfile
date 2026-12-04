@@ -50,6 +50,11 @@ pi dir="." *args:
 opencode dir="." *args:
     ./bin/agent-opencode "{{dir}}" {{args}}
 
+# Launch OpenCode web chat UI on LAN (accessible from phone on http://<lan-ip>:4096)
+web dir="." port="4096" host="0.0.0.0":
+    @echo "LAN URL: http://$(hostname -I | awk '{print $1}'):{{port}}"
+    ./bin/agent-opencode "{{dir}}" web --hostname "{{host}}" --port "{{port}}"
+
 # Launch live ECC Control Pane web UI synced with Pi sessions (http://127.0.0.1:8765)
 monitor port="8765":
     ./scripts/monitor.py --port "{{port}}"
