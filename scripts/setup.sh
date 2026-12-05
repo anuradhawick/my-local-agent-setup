@@ -52,7 +52,7 @@ PATH="$REPO_DIR/node_modules/.bin:$PATH" \
 
 echo ""
 echo "Setup complete! Next steps:"
-echo "  just models              # Start Ollama and pull qwen3.8:27b + qwen3.6:35b"
+echo "  just models              # Start Ollama and pull qwen4:35b-a3b + qwen3.8:27b"
 echo "  just index <path>        # Build CodeGraph index for a repo"
 echo "  just pi <path>           # Launch Pi coding agent"
 echo "  just opencode <path>     # Launch OpenCode"

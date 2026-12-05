@@ -1,11 +1,11 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "ollama",
-  "defaultModel": "qwen3.8:27b",
+  "defaultModel": "qwen4:35b-a3b",
   "defaultThinkingLevel": "off",
   "enabledModels": [
-    "ollama/qwen3.8:27b",
-    "ollama/qwen3.6:35b"
+    "ollama/qwen4:35b-a3b",
+    "ollama/qwen3.8:27b"
   ],
   "compaction": {
     "enabled": true,

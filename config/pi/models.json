@@ -11,10 +11,10 @@
       },
       "models": [
         {
-          "id": "qwen3.8:27b",
-          "name": "Qwen 3.8 27B (Dense Coder)",
+          "id": "qwen4:35b-a3b",
+          "name": "Qwen 4 35B-A3B (MoE + MTP)",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "contextWindow": 131072,
           "maxTokens": 16384,
           "samplingParams": {
@@ -29,10 +29,10 @@
           }
         },
         {
-          "id": "qwen3.6:35b",
-          "name": "Qwen 3.6 35B-A3B (Fast MoE)",
+          "id": "qwen3.8:27b",
+          "name": "Qwen 3.8 27B (Dense Coder)",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "contextWindow": 131072,
           "maxTokens": 16384,
           "samplingParams": {

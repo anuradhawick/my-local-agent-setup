@@ -6,8 +6,8 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ -f "$REPO_DIR/.env" ] && set -a && source "$REPO_DIR/.env" && set +a
 
 OLLAMA_HOST="${OLLAMA_HOST:-127.0.0.1:11434}"
-PRIMARY_MODEL="${PRIMARY_MODEL:-qwen3.8:27b}"
-SECONDARY_MODEL="${SECONDARY_MODEL:-qwen3.6:35b}"
+PRIMARY_MODEL="${PRIMARY_MODEL:-qwen4:35b-a3b}"
+SECONDARY_MODEL="${SECONDARY_MODEL:-qwen3.8:27b}"
 
 echo "=== 1. GPUs & NVLink ==="
 nvidia-smi --query-gpu=index,name,memory.used,memory.total,temperature.gpu --format=csv

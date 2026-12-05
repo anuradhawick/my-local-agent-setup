@@ -6,7 +6,10 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ -f "$REPO_DIR/.env" ] && set -a && source "$REPO_DIR/.env" && set +a
 
 export PATH="$REPO_DIR/node_modules/.bin:$PATH"
-export XDG_CONFIG_HOME="$REPO_DIR/config"
+XDG_DIR="$REPO_DIR/data/xdg-config"
+mkdir -p "$XDG_DIR"
+ln -sfn "$REPO_DIR/config/opencode" "$XDG_DIR/opencode"
+export XDG_CONFIG_HOME="$XDG_DIR"
 export OPENCODE_CONFIG_DIR="$REPO_DIR/config/opencode"
 
 # Auto-start repo Ollama if not running

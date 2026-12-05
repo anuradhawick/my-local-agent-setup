@@ -5,6 +5,11 @@ data/
 *.log
 *.pid
 
+# Only track pi/ and opencode/ under config/ (ignore stray XDG dirs written under config/)
+config/*
+!config/pi/
+!config/opencode/
+
 # Pi runtime & auto-downloaded state — only track declarative config files
 config/pi/*
 !config/pi/AGENTS.md

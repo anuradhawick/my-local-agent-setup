@@ -8,8 +8,8 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
 ## Stack
 
 - **Inference:** Repo-contained [Ollama](https://ollama.com/) (`v0.40.21` under `./data/ollama-bin`, `127.0.0.1:11434`, 128K context, Flash Attention, `q8_0` KV cache)
-  - `qwen3.8:27b` — default deep-reasoning coder (~17.7 GB, 22 GB VRAM @ 128K, ~126 tok/s)
-  - `qwen3.6:35b` — fast MoE coding secondary (~22.6 GB, 28 GB VRAM @ 128K, ~228 tok/s)
+  - `qwen4:35b-a3b` — default agentic MoE coder + engram + MTP (~37.0 GB)
+  - `qwen3.8:27b` — lightweight dense coding secondary (~17.7 GB, 22 GB VRAM @ 128K, ~126 tok/s)
 - **Agent Harnesses:**
   - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure and built-in subagents (`scout`, `planner`, `worker`, `reviewer` + `/implement`, `/scout-and-plan`, `/implement-and-review`)
   - [OpenCode](https://opencode.ai/) — alternative TUI wired to the same local models, ECC core, and MCP servers
@@ -28,7 +28,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
 # 1. Install repo-local tools, ECC core, and verify MCP connections
 just setup
 
-# 2. Start repo-contained Ollama and pull both coding models (~40 GB total)
+# 2. Start repo-contained Ollama and pull both coding models (~55 GB total)
 just models
 
 # 3. Index a project with CodeGraph (run once per target repo)
