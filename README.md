@@ -12,7 +12,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
   - `qwen3.8:27b` — lightweight dense coding secondary (~17.7 GB disk, 22 GB VRAM @ 128K, ~126 tok/s)
 - **Agent Harnesses:**
   - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure and built-in subagents (`scout`, `planner`, `worker`, `reviewer` + `/implement`, `/scout-and-plan`, `/implement-and-review`)
-  - [OpenCode](https://opencode.ai/) — alternative TUI wired to the same local models, ECC core, and MCP servers
+  - [OpenCode](https://opencode.ai/) (`v2.4.5` repo-local under `./data/opencode-bin`) — TUI & web UI wired to the same local models, ECC, and MCP servers
 - **Agent Operating Layer:** [affaan-m/ecc](https://github.com/affaan-m/ecc) (`ecc-universal`, core profile + curated TDD/review/security skills)
 - **MCP Servers:**
   - **CodeGraph** ([colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)) — local AST & call-graph index (`direct` in Pi) so moderate-context local LLMs find symbols & callers without reading entire files
@@ -46,10 +46,10 @@ Run `just` with no arguments to list all recipes.
 
 | Command | Action |
 | :--- | :--- |
-| `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs` to tail logs, `just upgrade-ollama` to update binary) |
+| `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs`, `just upgrade-ollama`, `just upgrade-opencode`) |
 | `just pi [dir] [args...]` | Launch Pi with ECC extension (`/ecc-doctor`, hooks, rules, skills) and auto-started Ollama (`Ctrl+P` switches models) |
 | `just opencode [dir] [args...]` | Launch OpenCode TUI (auto-starts Ollama) with the same local models, ECC, and MCPs |
-| `just web [dir] [port] [host]` | Launch OpenCode web chat UI (binds `0.0.0.0:4096` for phone/LAN access; set `OPENCODE_SERVER_PASSWORD` in `.env` to require login) |
+| `just web [dir] [port] [host]` | Launch OpenCode v2 web & API server (`0.0.0.0:4096`) — use `just pair` for one-time desktop/phone pairing links |
 | `just index [dir]` | Build/update `.codegraph/` AST index in target repo (`--local-only`, keeps target repo git-clean) |
 | `just monitor [port]` | Launch ECC Control Pane web UI (`http://127.0.0.1:8765`) live-synced with `just pi` sessions |
 | `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |

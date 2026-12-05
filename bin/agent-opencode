@@ -5,11 +5,23 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck disable=SC1091
 [ -f "$REPO_DIR/.env" ] && set -a && source "$REPO_DIR/.env" && set +a
 
-export PATH="$REPO_DIR/node_modules/.bin:$PATH"
+OPENCODE_BIN="$REPO_DIR/data/opencode-bin/opencode"
+if [ ! -x "$OPENCODE_BIN" ]; then
+  echo "Repo-local OpenCode binary not found at $OPENCODE_BIN. Run 'just upgrade-opencode' first." >&2
+  exit 1
+fi
+
+export PATH="$REPO_DIR/data/opencode-bin:$REPO_DIR/node_modules/.bin:$PATH"
 XDG_DIR="$REPO_DIR/data/xdg-config"
-mkdir -p "$XDG_DIR"
+DATA_DIR="$REPO_DIR/data/opencode-data"
+STATE_DIR="$REPO_DIR/data/opencode-state"
+CACHE_DIR="$REPO_DIR/data/opencode-cache"
+mkdir -p "$XDG_DIR" "$DATA_DIR/opencode" "$STATE_DIR/opencode" "$CACHE_DIR/opencode"
 ln -sfn "$REPO_DIR/config/opencode" "$XDG_DIR/opencode"
 export XDG_CONFIG_HOME="$XDG_DIR"
+export XDG_DATA_HOME="$DATA_DIR"
+export XDG_STATE_HOME="$STATE_DIR"
+export XDG_CACHE_HOME="$CACHE_DIR"
 export OPENCODE_CONFIG_DIR="$REPO_DIR/config/opencode"
 
 # Auto-start repo Ollama if not running
@@ -22,4 +34,4 @@ if [ $# -gt 0 ] && [ -d "$1" ]; then
 fi
 
 cd "$TARGET_DIR"
-exec opencode "$@"
+exec "$OPENCODE_BIN" "$@"

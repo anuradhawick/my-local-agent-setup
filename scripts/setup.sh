@@ -12,6 +12,11 @@ done
 echo "==> 2. Installing repo-local Node tools (Pi, CodeGraph, ECC, MCP servers)"
 npm install --no-audit --no-fund
 
+if [ ! -x "$REPO_DIR/data/opencode-bin/opencode" ]; then
+  echo "==> 2b. Installing repo-local OpenCode binary"
+  "$REPO_DIR/scripts/install-opencode.sh"
+fi
+
 echo "==> 3. Creating .env if missing"
 if [ ! -f "$REPO_DIR/.env" ]; then
   cp "$REPO_DIR/.env.example" "$REPO_DIR/.env"
@@ -25,15 +30,43 @@ OPENCODE_CONFIG_DIR="$REPO_DIR/config/opencode" \
   --profile core \
   --no-hooks
 
-# Merge ECC agents & commands with our local Ollama + MCP config
+# Merge ECC agents & commands (translated from ECC v1 schema to OpenCode v2 schema)
 node -e '
 const fs = require("fs");
 const ecc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 const base = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+
+const agents = {};
+for (const [name, a] of Object.entries(ecc.agent || {})) {
+  const entry = {};
+  if (a.description) entry.description = a.description;
+  if (a.mode) entry.mode = a.mode;
+  if (a.prompt) entry.system = a.prompt;
+  if (a.model) entry.model = a.model;
+  if (a.tools && typeof a.tools === "object") {
+    const perms = Object.entries(a.tools)
+      .filter(([, enabled]) => enabled === false)
+      .map(([tool]) => ({ action: tool, resource: "*", effect: "deny" }));
+    if (perms.length) entry.permissions = perms;
+  }
+  agents[name] = entry;
+}
+
+const commands = {};
+for (const [name, c] of Object.entries(ecc.command || {})) {
+  const entry = { template: c.template };
+  if (c.description) entry.description = c.description;
+  if (c.agent) entry.agent = c.agent;
+  if (c.model) entry.model = c.model;
+  if (typeof c.subagent === "boolean") entry.subagent = c.subagent;
+  else if (typeof c.subtask === "boolean") entry.subagent = c.subtask;
+  commands[name] = entry;
+}
+
 const merged = {
   ...base,
-  agent: ecc.agent || {},
-  command: ecc.command || {},
+  agents: { ...agents, ...(base.agents || {}) },
+  commands: { ...commands, ...(base.commands || {}) },
 };
 fs.writeFileSync(process.argv[3], JSON.stringify(merged, null, 2) + "\n");
 ' "$REPO_DIR/node_modules/ecc-universal/.opencode/opencode.json" \

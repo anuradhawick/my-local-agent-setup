@@ -38,6 +38,10 @@ models:
 upgrade-ollama version="latest":
     ./scripts/ollama.sh upgrade "{{version}}"
 
+# Download latest OpenCode binary repo-locally into data/opencode-bin (no sudo)
+upgrade-opencode version="latest":
+    ./scripts/install-opencode.sh "{{version}}"
+
 # Build/update CodeGraph AST index (--local-only keeps target repo git-clean)
 index dir=".":
     cd "{{dir}}" && "{{justfile_directory()}}/bin/codegraph" init -y --local-only
@@ -50,10 +54,21 @@ pi dir="." *args:
 opencode dir="." *args:
     ./bin/agent-opencode "{{dir}}" {{args}}
 
-# Launch OpenCode web chat UI on LAN (accessible from phone on http://<lan-ip>:4096)
-web dir="." port="4096" host="0.0.0.0":
+# Start/configure OpenCode v2 web & API background service on LAN and print a pairing link
+web port="4096" host="0.0.0.0":
+    ./bin/agent-opencode . service set hostname "{{host}}"
+    ./bin/agent-opencode . service set port "{{port}}"
+    ./bin/agent-opencode . service restart
     @echo "LAN URL: http://$(hostname -I | awk '{print $1}'):{{port}}"
-    ./bin/agent-opencode "{{dir}}" web --hostname "{{host}}" --port "{{port}}"
+    ./bin/agent-opencode . pair --url "http://$(hostname -I | awk '{print $1}'):{{port}}"
+
+# Stop OpenCode v2 web & API background service
+web-stop:
+    ./bin/agent-opencode . service stop
+
+# Print a one-time pairing link to connect desktop/phone browser to OpenCode v2
+pair port="4096":
+    ./bin/agent-opencode . pair --url "http://$(hostname -I | awk '{print $1}'):{{port}}"
 
 # Launch live ECC Control Pane web UI synced with Pi sessions (http://127.0.0.1:8765)
 monitor port="8765":

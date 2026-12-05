@@ -66,11 +66,10 @@ PATH="$REPO_DIR/node_modules/.bin:$PATH" \
   "$REPO_DIR/node_modules/.bin/pi" --agent-dir "$REPO_DIR/config/pi" mcp list
 
 echo ""
-echo "=== 5. OpenCode MCP Servers ==="
-if command -v opencode >/dev/null 2>&1; then
-  PATH="$REPO_DIR/node_modules/.bin:$PATH" \
-    OPENCODE_CONFIG_DIR="$REPO_DIR/config/opencode" \
-    opencode mcp list || true
+echo "=== 5. OpenCode (repo-local v2) ==="
+if [ -x "$REPO_DIR/data/opencode-bin/opencode" ]; then
+  "$REPO_DIR/bin/agent-opencode" "$REPO_DIR" --version
+  "$REPO_DIR/bin/agent-opencode" "$REPO_DIR" models | grep -E "^ollama/" || true
 fi
 
 echo ""
