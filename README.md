@@ -49,7 +49,7 @@ Run `just` with no arguments to list all recipes.
 | `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs`, `just upgrade-ollama`, `just upgrade-opencode`) |
 | `just pi [dir] [args...]` | Launch Pi with ECC extension (`/ecc-doctor`, hooks, rules, skills) and auto-started Ollama (`Ctrl+P` switches models) |
 | `just opencode [dir] [args...]` | Launch OpenCode TUI (auto-starts Ollama) with the same local models, ECC, and MCPs |
-| `just web [dir] [port] [host]` | Launch OpenCode v2 web & API server (`0.0.0.0:4096`) — use `just pair` for one-time desktop/phone pairing links |
+| `just web [port] [host]` | Start OpenCode v2 web/API service (`0.0.0.0:4096`), apply `OPENCODE_SERVER_PASSWORD` from `.env`, and print a pairing link (`just web-password`, `just pair`, `just web-stop`) |
 | `just index [dir]` | Build/update `.codegraph/` AST index in target repo (`--local-only`, keeps target repo git-clean) |
 | `just monitor [port]` | Launch ECC Control Pane web UI (`http://127.0.0.1:8765`) live-synced with `just pi` sessions |
 | `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |

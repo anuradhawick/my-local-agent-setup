@@ -56,11 +56,23 @@ opencode dir="." *args:
 
 # Start/configure OpenCode v2 web & API background service on LAN and print a pairing link
 web port="4096" host="0.0.0.0":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ -f .env ] && set -a && source .env && set +a
     ./bin/agent-opencode . service set hostname "{{host}}"
     ./bin/agent-opencode . service set port "{{port}}"
+    if [ -n "${OPENCODE_SERVER_PASSWORD:-}" ]; then
+      ./bin/agent-opencode . service set password "$OPENCODE_SERVER_PASSWORD"
+    fi
     ./bin/agent-opencode . service restart
-    @echo "LAN URL: http://$(hostname -I | awk '{print $1}'):{{port}}"
-    ./bin/agent-opencode . pair --url "http://$(hostname -I | awk '{print $1}'):{{port}}"
+    lan_ip="$(hostname -I | awk '{print $1}')"
+    echo "LAN URL : http://${lan_ip}:{{port}}"
+    echo "Login   : username 'opencode' (OpenCode v2 fixed username) + OPENCODE_SERVER_PASSWORD from .env"
+    ./bin/agent-opencode . pair --url "http://${lan_ip}:{{port}}"
+
+# Print the active OpenCode v2 web service password
+web-password:
+    @python3 -c 'import json; print("username: opencode\npassword:", json.load(open("data/opencode-state/opencode/service.json"))["password"])'
 
 # Stop OpenCode v2 web & API background service
 web-stop:
