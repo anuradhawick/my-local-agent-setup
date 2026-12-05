@@ -1,5 +1,7 @@
 # My Local Agent Setup
 
+![My Local Agent Setup](./assets/my-local-agent-setup.png)
+
 Self-contained local agentic AI development setup tuned for **2× RTX 3090 (NVLink, 48 GB VRAM)**.
 Everything (configs, launchers, MCP servers, sessions, and models) lives inside this repo. 
 
