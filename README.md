@@ -51,7 +51,8 @@ Run `just` with no arguments to list all recipes.
 | `just start` / `just stop` / `just status` | Manage repo-contained Ollama server (`just logs`, `just upgrade-ollama`, `just upgrade-opencode`) |
 | `just pi [dir] [args...]` | Launch Pi with ECC extension (`/ecc-doctor`, hooks, rules, skills) and auto-started Ollama (`Ctrl+P` switches models) |
 | `just opencode [dir] [args...]` | Launch OpenCode TUI (auto-starts Ollama) with the same local models, ECC, and MCPs |
-| `just web [port] [host]` | Start OpenCode v2 web/API service (`0.0.0.0:4096`), apply `OPENCODE_SERVER_PASSWORD` from `.env`, and print a pairing link (`just web-password`, `just pair`, `just web-stop`) |
+| `just web [port] [host]` | Start OpenCode v2 web/API service (default `127.0.0.1:4096`, or pass `0.0.0.0` for LAN), apply `OPENCODE_SERVER_PASSWORD`, and print a pairing link (`just web-password`, `just pair`, `just web-stop`) |
+| `just ts-setup` / `just ts-on` / `just pair-ts` | Set up Tailscale SSH + private Tailnet HTTPS (`https://<host>.<tailnet>.ts.net`) for remote phone/laptop access (`just ts-status`, `just ts-off`, `just ts-monitor-on`) |
 | `just index [dir]` | Build/update `.codegraph/` AST index in target repo (`--local-only`, keeps target repo git-clean) |
 | `just monitor [port]` | Launch ECC Control Pane web UI (`http://127.0.0.1:8765`) live-synced with `just pi` sessions |
 | `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |
@@ -80,9 +81,29 @@ local-agent/
 │   ├── verify.sh             # End-to-end verification & tool-calling smoke test
 │   ├── gpu-tuning.sh         # Optional power cap & persistence mode
 │   ├── gpu-unlock.sh         # Optional Zagitta/gpu-unlock helper
-│   └── install-strata.sh     # Optional Strata dual-3090 upgrade helper
+│   ├── install-strata.sh     # Optional Strata dual-3090 upgrade helper
+│   ├── install-opencode.sh   # Repo-local OpenCode v2 downloader
+│   ├── monitor.py            # Pi -> ECC Control Pane bridge
+│   └── tailscale.sh          # Private Tailscale HTTPS serve + Tailscale SSH helper
 └── data/                     # Gitignored runtime state (Ollama models, logs, Pi sessions)
 ```
+
+## Remote Access (Tailscale HTTPS + SSH)
+
+Access OpenCode Web and your terminal from anywhere on your private Tailnet (no public internet exposure):
+
+1. Enable **MagicDNS** and **HTTPS Certificates** once in [Tailscale Admin Console → DNS](https://login.tailscale.com/admin/dns).
+2. Run one-time setup (installs Tailscale, enables Tailscale SSH, grants user operator permissions):
+   ```bash
+   just ts-setup
+   ```
+3. Expose OpenCode over private HTTPS and print a pairing link / QR code:
+   ```bash
+   just ts-on
+   ```
+4. From your phone or laptop (connected to Tailscale):
+   - **SSH:** `ssh <user>@<hostname>` (no keys to copy) → run `just pair-ts`, `just pi`, `just gpu`, or `just restart`.
+   - **Web UI:** open the `https://<host>.<tailnet>.ts.net/auth/connect/...` link (or log in with `opencode` + `OPENCODE_SERVER_PASSWORD`).
 
 ## Notes
 

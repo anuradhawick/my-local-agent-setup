@@ -54,8 +54,8 @@ pi dir="." *args:
 opencode dir="." *args:
     ./bin/agent-opencode "{{dir}}" {{args}}
 
-# Start/configure OpenCode v2 web & API background service on LAN and print a pairing link
-web port="4096" host="0.0.0.0":
+# Start/configure OpenCode v2 web & API background service (defaults to localhost; pass host="0.0.0.0" for LAN)
+web port="4096" host="127.0.0.1":
     #!/usr/bin/env bash
     set -euo pipefail
     [ -f .env ] && set -a && source .env && set +a
@@ -65,10 +65,14 @@ web port="4096" host="0.0.0.0":
       ./bin/agent-opencode . service set password "$OPENCODE_SERVER_PASSWORD"
     fi
     ./bin/agent-opencode . service restart
-    lan_ip="$(hostname -I | awk '{print $1}')"
-    echo "LAN URL : http://${lan_ip}:{{port}}"
+    if [ "{{host}}" = "127.0.0.1" ]; then
+      url="http://127.0.0.1:{{port}}"
+    else
+      url="http://$(hostname -I | awk '{print $1}'):{{port}}"
+    fi
+    echo "Web URL : ${url}"
     echo "Login   : username 'opencode' (OpenCode v2 fixed username) + OPENCODE_SERVER_PASSWORD from .env"
-    ./bin/agent-opencode . pair --url "http://${lan_ip}:{{port}}"
+    node ./scripts/pair-qr.mjs "${url}"
 
 # Print the active OpenCode v2 web service password
 web-password:
@@ -78,9 +82,37 @@ web-password:
 web-stop:
     ./bin/agent-opencode . service stop
 
-# Print a one-time pairing link to connect desktop/phone browser to OpenCode v2
+# Print a one-time pairing link to connect desktop/phone browser to OpenCode v2 (LAN)
 pair port="4096":
-    ./bin/agent-opencode . pair --url "http://$(hostname -I | awk '{print $1}'):{{port}}"
+    node ./scripts/pair-qr.mjs "http://$(hostname -I | awk '{print $1}'):{{port}}"
+
+# [One-time, sudo] Install Tailscale, enable Tailscale SSH, and grant user operator access
+ts-setup:
+    ./scripts/tailscale.sh setup
+
+# Expose OpenCode v2 over private Tailnet HTTPS (https://<host>.<tailnet>.ts.net) and print a pairing link
+ts-on port="4096":
+    ./scripts/tailscale.sh on "{{port}}"
+
+# Print a one-time OpenCode pairing link + QR code for your Tailscale HTTPS URL
+pair-ts:
+    ./scripts/tailscale.sh pair
+
+# Disable Tailscale HTTPS reverse proxy for OpenCode (:443)
+ts-off:
+    ./scripts/tailscale.sh off
+
+# Expose ECC Control Pane (:8765) over private Tailnet HTTPS
+ts-monitor-on port="8765":
+    ./scripts/tailscale.sh monitor-on "{{port}}"
+
+# Disable Tailscale HTTPS reverse proxy for ECC Control Pane
+ts-monitor-off port="8765":
+    ./scripts/tailscale.sh monitor-off "{{port}}"
+
+# Show Tailscale FQDN, SSH status, and active HTTPS serve routes
+ts-status:
+    ./scripts/tailscale.sh status
 
 # Launch live ECC Control Pane web UI synced with Pi sessions (http://127.0.0.1:8765)
 monitor port="8765":

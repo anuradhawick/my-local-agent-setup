@@ -13,6 +13,7 @@
     "@upstash/context7-mcp": "^4.9.4",
     "duckduckgo-mcp-server": "^0.1.2",
     "ecc-universal": "^2.2.3",
-    "mcp-fetch-server": "^2.0.1"
+    "mcp-fetch-server": "^2.0.1",
+    "qrcode": "^1.5.4"
   }
 }
