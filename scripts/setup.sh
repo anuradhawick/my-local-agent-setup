@@ -73,8 +73,6 @@ fs.writeFileSync(process.argv[3], JSON.stringify(merged, null, 2) + "\n");
   "$REPO_DIR/config/opencode/opencode.base.json" \
   "$REPO_DIR/config/opencode/opencode.json"
 
-cp "$REPO_DIR/config/pi/AGENTS.md" "$REPO_DIR/config/opencode/AGENTS.md"
-
 echo "==> 5. Setting executable permissions"
 chmod +x "$REPO_DIR"/bin/* "$REPO_DIR"/scripts/*.sh
 
