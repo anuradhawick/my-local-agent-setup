@@ -14,7 +14,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
   - `qwen3.8:27b` — lightweight dense coding secondary (~17.7 GB disk, 256K context, ~126 tok/s)
 - **Agent Harnesses:**
   - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure and built-in subagents (`scout`, `planner`, `worker`, `reviewer` + `/implement`, `/scout-and-plan`, `/implement-and-review`)
-  - [OpenCode](https://opencode.ai/) (`v2.4.5` repo-local under `./data/opencode-bin`) — TUI & web UI wired to the same local models, ECC, and MCP servers
+  - [OpenCode](https://opencode.ai/) (`v2.4.6` repo-local under `./data/opencode-bin`) — TUI & web UI wired to the same local models, ECC, and MCP servers
 - **Agent Operating Layer:** [affaan-m/ecc](https://github.com/affaan-m/ecc) (`ecc-universal`, core profile + curated TDD/review/security skills)
 - **MCP Servers:**
   - **CodeGraph** ([colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)) — local AST & call-graph index (`direct` in Pi) so moderate-context local LLMs find symbols & callers without reading entire files
@@ -23,6 +23,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
   - **Fetch** (`mcp-fetch-server`) — live web docs & release notes as markdown (`deferred` in Pi)
   - **Web Search** (`duckduckgo-mcp-server`) — zero-key DuckDuckGo web search (`deferred` in Pi)
   - **Browser** (`@playwright/mcp` using system Chrome headless) — JS pages, clicking, screenshots, and local app QA (`deferred` in Pi)
+  - **Computer Use** ([agent-sh/computer-use-linux](https://github.com/agent-sh/computer-use-linux), `@agent-sh/computer-use-linux`) — native Linux GNOME Wayland/X11 desktop control with semantic AT-SPI2 accessibility trees, bounded screenshots, window targeting, and mouse/keyboard input (`deferred` in Pi)
 
 ## Quick Start
 
@@ -58,6 +59,7 @@ Run `just` with no arguments to list all recipes.
 | `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |
 | `just gpu` | Launch live dual-GPU monitor (`nvtop`) |
 | `just verify` | Run GPU/NVLink, Ollama, tool-calling, MCP, and CodeGraph checks |
+| `just computer-use-setup` / `just computer-use-doctor` | Enable GNOME AT-SPI2 accessibility + Shell window-targeting extension (no sudo) and inspect desktop readiness |
 | `just gpu-tuning` | *(Optional, sudo)* Enable persistence mode + 300W cap on both 3090s |
 | `just gpu-unlock` | *(Optional, sudo + reboot)* Clone & prepare [Zagitta/gpu-unlock](https://github.com/Zagitta/gpu-unlock) |
 | `just strata` | *(Optional, ~120 GB disk)* Clone `q8atnight/strata-dual-3090` for 125B MoE (`Qwen3.8-Flash-Next`) |

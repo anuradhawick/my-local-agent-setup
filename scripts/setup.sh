@@ -30,6 +30,11 @@ OPENCODE_CONFIG_DIR="$REPO_DIR/config/opencode" \
   --profile core \
   --no-hooks
 
+# ecc-install --no-hooks writes OpenCode v1 no-op stubs (`export default async () => ({});`)
+# that fail OpenCode v2's plugin loader; remove the stubs while keeping plugins/lib/.
+rm -f "$REPO_DIR/config/opencode/plugins/ecc-hooks.ts" \
+      "$REPO_DIR/config/opencode/plugins/index.ts"
+
 # Merge ECC agents & commands (translated from ECC v1 schema to OpenCode v2 schema)
 node -e '
 const fs = require("fs");

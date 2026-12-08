@@ -143,6 +143,15 @@ gpu:
 verify:
     ./scripts/verify.sh
 
+# Check Linux desktop readiness (Wayland portals, AT-SPI2, window targeting, input)
+computer-use-doctor:
+    ./node_modules/.bin/computer-use-linux doctor
+
+# Enable GNOME AT-SPI2 accessibility and install the GNOME Shell window-targeting extension (no sudo)
+computer-use-setup:
+    ./node_modules/.bin/computer-use-linux setup
+    ./node_modules/.bin/computer-use-linux setup-window-targeting
+
 # [Optional, sudo] Enable GPU persistence mode and power cap on both 3090s
 gpu-tuning:
     ./scripts/gpu-tuning.sh

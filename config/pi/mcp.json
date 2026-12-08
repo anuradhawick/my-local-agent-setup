@@ -35,6 +35,12 @@
       "args": ["--browser", "chrome", "--headless"],
       "exposure": "deferred",
       "description": "Interactive headless Chrome browser via Playwright for JS-rendered pages, clicking, forms, screenshots, and local web app QA."
+    },
+    "computer-use": {
+      "command": "computer-use-linux",
+      "args": ["mcp"],
+      "exposure": "deferred",
+      "description": "Native Linux desktop control (GNOME Wayland/X11): semantic AT-SPI2 accessibility trees, bounded screenshots, window targeting, and mouse/keyboard input."
     }
   }
 }

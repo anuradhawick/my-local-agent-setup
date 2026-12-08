@@ -80,6 +80,11 @@
         "type": "local",
         "command": ["playwright-mcp", "--browser", "chrome", "--headless"],
         "disabled": false
+      },
+      "computer-use": {
+        "type": "local",
+        "command": ["computer-use-linux", "mcp"],
+        "disabled": false
       }
     }
   }

@@ -75,4 +75,22 @@ fi
 echo ""
 echo "=== 6. CodeGraph CLI ==="
 "$REPO_DIR/bin/codegraph" --version
+
+echo ""
+echo "=== 7. Computer Use (Linux Desktop MCP) ==="
+if [ -x "$REPO_DIR/node_modules/.bin/computer-use-linux" ]; then
+  "$REPO_DIR/node_modules/.bin/computer-use-linux" doctor | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+r = d.get("readiness", {})
+print("mcp_tools:", r.get("can_register_mcp_tools"),
+      "at_spi:", r.get("can_build_accessibility_tree"),
+      "windows:", r.get("can_query_windows"),
+      "input:", r.get("can_send_development_input"))
+for b in r.get("blockers") or []:
+    print("  blocker:", b)
+' || echo "WARN: computer-use-linux doctor failed (headless/no desktop session?)"
+else
+  echo "WARN: computer-use-linux not installed (run just setup)"
+fi
 echo "All checks passed."
