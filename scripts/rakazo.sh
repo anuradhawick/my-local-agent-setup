@@ -165,8 +165,6 @@ cmd_update() {
   fi
   echo "Rakazo updated: $before -> $after"
   pnpm install
-  # Fresh Vite optimizer state after dependency changes (a stale cache 504s dep requests).
-  rm -rf apps/web/node_modules/.vite
   # Rebuild the bot-computer image only if upstream changed its definition.
   if ! git diff --quiet "$before" "$after" -- infra/sandboxes/computer; then
     echo "Computer image definition changed — rebuilding rakazo/computer:local..."
@@ -174,6 +172,11 @@ cmd_update() {
   fi
   cd "$REPO_DIR"
   cmd_stop
+  # Fresh Vite optimizer state after dependency changes (a stale cache 504s dep
+  # requests). Cleared while the stack is down: a running Vite dev server keeps
+  # recreating the directory mid-delete, which makes `rm -rf` fail with
+  # "Directory not empty".
+  rm -rf "$RAKAZO_DIR/apps/web/node_modules/.vite"
   cmd_start
 }
 
