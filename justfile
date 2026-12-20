@@ -163,3 +163,33 @@ gpu-unlock:
 # [Optional, ~120 GB disk] Clone q8atnight/strata-dual-3090 for 125B MoE
 strata:
     ./scripts/install-strata.sh
+
+# --- Rakazo (self-hosted AI teammates; checkout: ./rakazo) ---
+
+# Start the Rakazo stack (Postgres + API + worker + web + bot-computer supervisor), detached
+rakazo-up:
+    ./scripts/rakazo.sh start
+
+# Stop the Rakazo stack without deleting data (Postgres volume, bot homes, images survive)
+rakazo-down:
+    ./scripts/rakazo.sh stop
+
+# Restart the Rakazo stack
+rakazo-restart:
+    ./scripts/rakazo.sh restart
+
+# Create a Rakazo account privately (public signups are off); prompts for email + password
+rakazo-add-user email="":
+    ./scripts/rakazo.sh add-user "{{email}}"
+
+# Show Rakazo stack status (API health, containers, listening ports)
+rakazo-status:
+    ./scripts/rakazo.sh status
+
+# Tail Rakazo stack logs
+rakazo-logs lines="50":
+    ./scripts/rakazo.sh logs "{{lines}}"
+
+# Update Rakazo to latest upstream (pull + install + restart; DB migrations run automatically on boot)
+rakazo-update:
+    ./scripts/rakazo.sh update

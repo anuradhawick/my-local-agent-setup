@@ -4,6 +4,8 @@ data/
 .codegraph/
 *.log
 *.pid
+# Nested Rakazo clone (updated via `just rakazo-update`; its own .git tracks upstream)
+/rakazo/
 
 # Only track pi/ and opencode/ under config/ (ignore stray XDG dirs written under config/)
 config/*
