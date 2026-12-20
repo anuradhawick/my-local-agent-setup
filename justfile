@@ -42,6 +42,10 @@ upgrade-ollama version="latest":
 upgrade-opencode version="latest":
     ./scripts/install-opencode.sh "{{version}}"
 
+# Upgrade the Tailscale apt package (sudo); serve routes & SSH state survive the daemon restart
+upgrade-tailscale:
+    ./scripts/tailscale.sh upgrade
+
 # Build/update CodeGraph AST index (--local-only keeps target repo git-clean)
 index dir=".":
     cd "{{dir}}" && "{{justfile_directory()}}/bin/codegraph" init -y --local-only

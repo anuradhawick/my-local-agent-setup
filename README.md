@@ -53,7 +53,7 @@ Run `just` with no arguments to list all recipes.
 | `just pi [dir] [args...]` | Launch Pi with ECC extension (`/ecc-doctor`, hooks, rules, skills) and auto-started Ollama (`Ctrl+P` switches models) |
 | `just opencode [dir] [args...]` | Launch OpenCode TUI (auto-starts Ollama) with the same local models, ECC, and MCPs |
 | `just web [port] [host]` | Start OpenCode v2 web/API service (default `127.0.0.1:4096`, or pass `0.0.0.0` for LAN), apply `OPENCODE_SERVER_PASSWORD`, and print a pairing link (`just web-password`, `just pair`, `just web-stop`) |
-| `just ts-setup` / `just ts-on` / `just pair-ts` | Set up Tailscale SSH + private Tailnet HTTPS (`https://<host>.<tailnet>.ts.net`) for remote phone/laptop access (`just ts-status`, `just ts-off`, `just ts-monitor-on`) |
+| `just ts-setup` / `just ts-on` / `just pair-ts` | Set up Tailscale SSH + private Tailnet HTTPS (`https://<host>.<tailnet>.ts.net`) for remote phone/laptop access (`just ts-status`, `just ts-off`, `just ts-monitor-on`, `just upgrade-tailscale`) |
 | `just index [dir]` | Build/update `.codegraph/` AST index in target repo (`--local-only`, keeps target repo git-clean) |
 | `just monitor [port]` | Launch ECC Control Pane web UI (`http://127.0.0.1:8765`) live-synced with `just pi` sessions |
 | `just sessions` / `just export-session [file]` | List saved Pi sessions or export one to `data/session-report.html` |

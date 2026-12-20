@@ -131,8 +131,17 @@ print("SSH     :", os.environ.get("SSH_STATE", "unknown"))
   tailscale serve status || true
 }
 
+cmd_upgrade() {
+  echo "==> Refreshing apt cache and upgrading Tailscale package (requires sudo)"
+  sudo apt update
+  sudo apt install -y tailscale
+  echo "==> Tailscale now: $(tailscale version | head -n 1)"
+  cmd_status
+}
+
 case "${1:-status}" in
   setup)       cmd_setup ;;
+  upgrade)     cmd_upgrade ;;
   fqdn)        cmd_fqdn ;;
   on)          cmd_on "${2:-4096}" ;;
   pair)        cmd_pair ;;
@@ -141,7 +150,7 @@ case "${1:-status}" in
   monitor-off) cmd_monitor_off "${2:-8765}" ;;
   status)      cmd_status ;;
   *)
-    echo "Usage: $0 {setup|on [port]|pair|off|monitor-on [port]|monitor-off [port]|fqdn|status}" >&2
+    echo "Usage: $0 {setup|upgrade|on [port]|pair|off|monitor-on [port]|monitor-off [port]|fqdn|status}" >&2
     exit 1
     ;;
 esac
