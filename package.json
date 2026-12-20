@@ -10,7 +10,7 @@
     "@agent-sh/computer-use-linux": "^0.7.64",
     "@colbymchenry/codegraph": "^1.6.7",
     "@earendil-works/pi-coding-agent": "^1.8.0",
-    "@playwright/mcp": "^0.0.86",
+    "@playwright/mcp": "^0.0.88",
     "@upstash/context7-mcp": "^4.9.7",
     "duckduckgo-mcp-server": "^0.1.2",
     "ecc-universal": "^2.2.3",

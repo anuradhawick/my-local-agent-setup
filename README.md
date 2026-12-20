@@ -9,7 +9,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
 
 ## Stack
 
-- **Inference:** Repo-contained [Ollama](https://ollama.com/) (`v0.40.21` under `./data/ollama-bin`, `127.0.0.1:11434`, 256K context, Flash Attention, `q8_0` KV cache)
+- **Inference:** Repo-contained [Ollama](https://ollama.com/) (`v0.40.25` under `./data/ollama-bin`, `127.0.0.1:11434`, 256K context, Flash Attention, `q8_0` KV cache)
   - `qwen4:35b-a3b` — default agentic MoE coder + engram + MTP (~37.0 GB disk, 256K context, ~140 tok/s)
   - `qwen3.8:27b` — lightweight dense coding secondary (~17.7 GB disk, 256K context, ~126 tok/s)
 - **Agent Harnesses:**
@@ -112,3 +112,11 @@ Access OpenCode Web and your terminal from anywhere on your private Tailnet (no 
 - **Configuration:** Copy `.env.example` to `.env` (done automatically by `just setup`) to change models, context length, or add an optional `CONTEXT7_API_KEY` for higher docs rate limits.
 - **Switching to Strata later:** Run `just stop` first so Ollama releases both GPUs before starting Strata.
 - **Note on system `ollama.service`:** This repo runs its own user-level Ollama daemon under `./data/ollama/models` so it does not require `sudo` or conflict with the system systemd unit.
+
+## Troubleshooting
+
+- **Rakazo web shows "Could not load" when opening Settings:** Vite's dep-optimizer cache went stale (dep requests 504 with `Outdated Optimize Dep`). Fix from the repo root:
+  ```bash
+  rm -rf rakazo/apps/web/node_modules/.vite && just rakazo-restart
+  ```
+  Then hard-refresh the browser tab (`Ctrl+Shift+R`). `just rakazo-update` wipes this cache automatically after every pull, so this only bites after an in-place restart.
