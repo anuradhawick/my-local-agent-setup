@@ -70,6 +70,7 @@ Run `just` with no arguments to list all recipes.
 local-agent/
 ├── justfile                  # Entrypoint recipes (`just` to list)
 ├── .env.example              # Model, GPU, context, and optional API key settings
+├── rakazo-env.example        # Rakazo local-model overrides for the gitignored rakazo/.env
 ├── bin/
 │   ├── agent-pi              # Repo-contained Pi launcher
 │   ├── agent-opencode        # Repo-contained OpenCode launcher
@@ -110,6 +111,7 @@ Access OpenCode Web and your terminal from anywhere on your private Tailnet (no 
 ## Notes
 
 - **Configuration:** Copy `.env.example` to `.env` (done automatically by `just setup`) to change models, context length, or add an optional `CONTEXT7_API_KEY` for higher docs rate limits.
+- **Rakazo local-model tuning:** `rakazo-env.example` is the tracked reference for the overrides merged into the gitignored `rakazo/.env` — notably the 32K output budget and 256K context window that stop thinking models (qwen4:35b-a3b thinks by default) from failing runs with "The model hit its output limit before writing a response." After a fresh rakazo clone, merge that block into `rakazo/.env` and restart (`just rakazo-restart`).
 - **Switching to Strata later:** Run `just stop` first so Ollama releases both GPUs before starting Strata.
 - **Note on system `ollama.service`:** This repo runs its own user-level Ollama daemon under `./data/ollama/models` so it does not require `sudo` or conflict with the system systemd unit.
 

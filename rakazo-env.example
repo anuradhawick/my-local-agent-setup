@@ -1,0 +1,35 @@
+# Rakazo local-model overrides — merge the block below into rakazo/.env
+# (the clone's .env is gitignored, so this file is the tracked reference).
+#
+# Upstream semantics: rakazo/docs/self-host-models.md (ships with the clone).
+# Upstream's example values (context 32768, output 4096) are tuned for small demo
+# models and break thinking models: qwen4:35b-a3b thinks by default (template
+# thinking=high) and burned the whole 4096-token output budget on think tokens
+# before any visible text, failing runs with "The model hit its output limit
+# before writing a response." (ModelOutputError). Fixed 2026-12-21.
+
+# Models the local server serves, and where it lives
+RAKAZO_LOCAL_MODELS=qwen4:35b-a3b,qwen3.8:27b
+RAKAZO_LOCAL_MODELS_URL=http://127.0.0.1:11434/v1
+RAKAZO_LOCAL_MODELS_API_KEY=
+
+# Vision-capable local models (comma-separated opt-in)
+RAKAZO_LOCAL_VISION_MODELS=qwen4:35b-a3b
+
+# Thinking-model control: models declared here get reasoning_effort sent to the
+# server, thinking-level pickers in the app, and rakazo can downgrade thinking
+# on a length stop instead of failing the run. Verified against Ollama 0.40.25:
+# none/off/low/medium/high/xhigh/max are all accepted and applied.
+# qwen3.8:27b also thinks (template default medium) but is left undeclared on
+# purpose: its template value set differs (false/low/medium/xhigh), and the
+# output budget below already protects it from truncation.
+RAKAZO_LOCAL_REASONING_MODELS=qwen4:35b-a3b
+
+# Context window per request — match OLLAMA_CONTEXT_LENGTH in the root .env
+# (upstream example says 32768; this Ollama serves 262144 per slot).
+RAKAZO_LOCAL_CONTEXT_WINDOW=262144
+
+# Output budget per completion (sent to Ollama as num_predict). 4096 (upstream
+# example) is too small for a thinking model — see above. The reserve cap is
+# context window / 4 = 65536 at 262144 context, so 32768 passes through in full.
+RAKAZO_LOCAL_MAX_TOKENS=32768
