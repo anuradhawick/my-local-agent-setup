@@ -14,7 +14,7 @@ This is fully vibe coded and bears no responsibility on any adverse outcome!
   - `qwen3.8:27b` — lightweight dense coding secondary (~17.7 GB disk, 256K context, ~126 tok/s)
 - **Agent Harnesses:**
   - [Pi](https://pi.dev/) (`@earendil-works/pi-coding-agent`) — default minimal terminal agent with native `direct`/`deferred` MCP exposure and built-in subagents (`scout`, `planner`, `worker`, `reviewer` + `/implement`, `/scout-and-plan`, `/implement-and-review`)
-  - [OpenCode](https://opencode.ai/) (`v2.6.5` repo-local under `./data/opencode-bin`) — TUI & web UI wired to the same local models, ECC, and MCP servers
+  - [OpenCode](https://opencode.ai/) (`v2.6.7` repo-local under `./data/opencode-bin`) — TUI & web UI wired to the same local models, ECC, and MCP servers
 - **Agent Operating Layer:** [affaan-m/ecc](https://github.com/affaan-m/ecc) (`ecc-universal`, core profile + curated TDD/review/security skills)
 - **MCP Servers:**
   - **CodeGraph** ([colbymchenry/codegraph](https://github.com/colbymchenry/codegraph)) — local AST & call-graph index (`direct` in Pi) so moderate-context local LLMs find symbols & callers without reading entire files
